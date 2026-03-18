@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geeta's Kitchen</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #fafafa; }
+header { background: #8B0000; color: white; padding: 15px; text-align: center; }
+nav a { margin: 10px; color: white; text-decoration: none; font-weight: bold; }
+section { padding: 20px; }
+.card { background: white; padding: 15px; margin: 10px 0; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+button { background: #8B0000; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; }
+input { padding: 8px; width: 100%; margin-bottom: 10px; }
+footer { text-align: center; padding: 10px; background: #333; color: white; }
+</style>
+</head>
+<body>
+<header>
+<h1>Geeta's Kitchen</h1>
+<p>Homemade Fresh Mess Service</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Today's Menu</a>
+<a href="#order">Daily Order</a>
+<a href="#subscription">Monthly Plan</a>
+<a href="#reviews">Reviews</a>
+<a href="#timing">Timing</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section id="home">
+<h2>Welcome</h2>
+<p>Delicious homemade food delivered to your doorstep daily.</p>
+</section>
+
+<section id="menu">
+<h2>Today's Menu</h2>
+<div class="card">
+<p><strong>Bhaji:</strong> <span id="bhaji">Not set</span></p>
+<p><strong>Roti:</strong> <span id="roti">-</span></p>
+<p><strong>Rice:</strong> <span id="rice">-</span></p>
+<p><strong>Price:</strong> ₹<span id="price">-</span></p>
+</div>
+
+<h3>Update Menu (Only for You)</h3>
+<input type="text" id="newBhaji" placeholder="Enter Bhaji">
+<input type="text" id="newRoti" placeholder="Enter Roti count">
+<input type="text" id="newRice" placeholder="Rice Yes/No">
+<input type="text" id="newPrice" placeholder="Enter Price">
+<button onclick="saveMenu()">Save Menu</button>
+</section>
+
+<section id="order">
+<h2>Daily Order</h2>
+<form onsubmit="sendWhatsApp(); return false;">
+<label>Name:</label><br>
+<input type="text" id="name" required>
+<label>Address:</label><br>
+<input type="text" id="address" required>
+<label>Quantity:</label><br>
+<input type="number" id="qty" required>
+<button type="submit">Order on WhatsApp</button>
+</form>
+</section>
+
+<section id="subscription">
+<h2>Monthly Subscription</h2>
+<div class="card">
+<p>30 Days Tiffin - ₹2400</p>
+<button onclick="subscribeWhatsApp()">Subscribe on WhatsApp</button>
+</div>
+</section>
+
+<section id="reviews">
+<h2>Customer Reviews</h2>
+<div class="card">"Very tasty and hygienic food!" - Rahul</div>
+<div class="card">"Feels like home food ❤️" - Sneha</div>
+</section>
+
+<section id="timing">
+<h2>Meal Timing</h2>
+<div class="card">
+<p>Lunch: 12 PM - 3 PM</p>
+<p>Dinner: 7 PM - 10 PM</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Phone: 9421871356</p>
+<p>Location: Pune</p>
+</section>
+
+<footer>
+<p>©️ 2026 Geeta's Kitchen</p>
+</footer>
+
+<script>
+// Load saved menu
+window.onload = function() {
+if(localStorage.getItem('bhaji')){
+document.getElementById('bhaji').innerText = localStorage.getItem('bhaji');
+document.getElementById('roti').innerText = localStorage.getItem('roti');
+document.getElementById('rice').innerText = localStorage.getItem('rice');
+document.getElementById('price').innerText = localStorage.getItem('price');
+}
+}
+
+function saveMenu(){
+let bhaji = document.getElementById('newBhaji').value;
+let roti = document.getElementById('newRoti').value;
+let rice = document.getElementById('newRice').value;
+let price = document.getElementById('newPrice').value;
+
+localStorage.setItem('bhaji', bhaji);
+localStorage.setItem('roti', roti);
+localStorage.setItem('rice', rice);
+localStorage.setItem('price', price);
+
+alert('Menu Updated Successfully');
+location.reload();
+}
+
+function sendWhatsApp() {
+let name = document.getElementById('name').value;
+let address = document.getElementById('address').value;
+let qty = document.getElementById('qty').value;
+let message = `Daily Order:%0AName: ${name}%0AAddress: ${address}%0AQuantity: ${qty}`;
+window.open(`https://wa.me/919421871356?text=${message}`);
+}
+
+function subscribeWhatsApp() {
+let message = "I want monthly tiffin";
+window.open(`https://wa.me/919421871356?text=${message}`);
+}
+</script>
+
+</body>
+</html>
